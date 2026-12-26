@@ -8,6 +8,7 @@ import { SITE_CONFIG } from '../data/config.js';
 import { I18N } from '../data/i18n.js';
 import { PROJECTS } from '../data/projects.js';
 import { CREATIVE_CHANNELS } from '../data/creative.js';
+import { initMotionGraphics } from './motion.js';
 
 const CATEGORY_ORDER = ['all', 'ai', 'pwa', 'analytics', 'iot'];
 
@@ -276,86 +277,40 @@ function renderStatusBadge(label) {
   return `<span class="status-pill ${cls}">${dot}${escapeHtml(label)}</span>`;
 }
 
-function renderFeaturedVisual(project) {
-  if (project.previewStyle === 'maya') {
-    return `
-      <div class="featured-visual">
-        <div class="visual-header">
-          <span class="visual-dots"><span></span><span></span><span></span></span>
-          <span>THREE.JS r186 // LIVE VOICE</span>
-        </div>
-        <div class="visual-center">
-          <div class="wave-bars" aria-hidden="true">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-        </div>
-        <div class="visual-pill-strip">
-          <span class="visual-mini-pill">3D Lip-Sync</span>
-          <span class="visual-mini-pill">EN • සිංහල • Singlish</span>
-          <span class="visual-mini-pill">VAD Live Call</span>
-        </div>
-      </div>
-    `;
-  }
-
-  if (project.previewStyle === 'astro') {
-    return `
-      <div class="featured-visual">
-        <div class="visual-header">
-          <span class="visual-dots"><span></span><span></span><span></span></span>
-          <span>LAHIRI SIDEREAL // A4 PDF</span>
-        </div>
-        <div class="visual-center">
-          <div class="kotu-mini" aria-hidden="true">
-            <span></span><span></span><span></span><span></span>
-            <span></span><span class="kotu-core">D1•D9</span><span></span>
-            <span></span><span></span><span></span><span></span>
-          </div>
-        </div>
-        <div class="visual-pill-strip">
-          <span class="visual-mini-pill">24-Page Report</span>
-          <span class="visual-mini-pill">Sinhala Unicode</span>
-        </div>
-      </div>
-    `;
-  }
-
-  return `
-    <div class="featured-visual">
-      <div class="visual-header">
-        <span class="hud-rec">REC LOOP 03:00</span>
-        <span>PWA // GPS + VISION</span>
-      </div>
-      <div class="visual-center">
-        <div class="hud-telemetry">
-          <div class="hud-speed">64<small>KM/H</small></div>
-          <span class="visual-mini-pill">SI + EN CO-PILOT</span>
-        </div>
-      </div>
-      <div class="visual-pill-strip">
-        <span class="visual-mini-pill">Hazard Radar</span>
-        <span class="visual-mini-pill">Leaflet Mini-Map</span>
-      </div>
-    </div>
-  `;
-}
-
 function renderAppCard(project, isFeaturedLayout) {
   const copy = project[state.lang] || project.en;
   const topTech = project.techStack.slice(0, 3);
+  const loadingAttr = isFeaturedLayout ? 'eager' : 'lazy';
 
-  const cardBody = `
-    <div class="app-card-body">
-      <div class="app-card-top">
-        <div class="app-icon-well">
-          <i data-lucide="${escapeHtml(project.icon)}" class="icon-md"></i>
-        </div>
+  const mediaBanner = `
+    <div class="app-media-shell">
+      <img
+        src="${escapeHtml(project.coverImage)}"
+        alt="${escapeHtml(copy.title)}"
+        class="app-media-img"
+        loading="${loadingAttr}"
+        decoding="async"
+      />
+      <div class="app-media-vignette" aria-hidden="true"></div>
+      <div class="app-media-scanline" aria-hidden="true"></div>
+      <div class="app-media-hud-top">
+        <span class="hud-code-chip">${escapeHtml(project.hudCode || 'WDJ // APP')}</span>
         <div class="status-badges">
           ${project.statusBadges.map(renderStatusBadge).join('')}
         </div>
       </div>
+    </div>
+  `;
 
-      <h3 class="app-title">${escapeHtml(copy.title)}</h3>
+  const cardBody = `
+    <div class="app-card-body">
+      <div class="app-title-row">
+        <div class="app-icon-well">
+          <i data-lucide="${escapeHtml(project.icon)}" class="icon-sm"></i>
+        </div>
+        <h3 class="app-title">${escapeHtml(copy.title)}</h3>
+      </div>
+
       <p class="app-desc">${escapeHtml(copy.tagline)}</p>
 
       <div class="tech-tag-row">
@@ -385,14 +340,14 @@ function renderAppCard(project, isFeaturedLayout) {
 
   return `
     <article
-      class="glass-card glow-card app-card ${isFeaturedLayout ? 'app-card-featured' : ''} accent-${escapeHtml(project.accent || 'cyan')}"
+      class="glass-card glow-card tilt-card app-card ${isFeaturedLayout ? 'app-card-featured' : ''} accent-${escapeHtml(project.accent || 'cyan')}"
       data-project-id="${escapeHtml(project.id)}"
       tabindex="0"
       role="button"
       aria-label="${escapeHtml(copy.title)} — ${escapeHtml(t('apps.details'))}"
     >
+      ${mediaBanner}
       ${cardBody}
-      ${isFeaturedLayout ? renderFeaturedVisual(project) : ''}
     </article>
   `;
 }
@@ -444,6 +399,9 @@ function getPlatformIcon(brand) {
   if (brand === 'youtube') return 'play';
   if (brand === 'tiktok') return 'video';
   if (brand === 'pexels') return 'camera';
+  if (brand === 'instagram') return 'instagram';
+  if (brand === 'facebook') return 'globe';
+  if (brand === 'twitter') return 'at-sign';
   return 'external-link';
 }
 
@@ -455,7 +413,6 @@ function renderCreativeCorner() {
   grid.innerHTML = channels
     .map((ch) => {
       const copy = ch[state.lang] || ch.en;
-      const artIcon = ch.visualTheme === 'vlogs' ? 'mountain-snow' : 'aperture';
 
       const platformLinks = ch.platforms
         .map((plat) => {
@@ -488,8 +445,15 @@ function renderCreativeCorner() {
         .join('');
 
       return `
-        <article class="glass-card glow-card creative-card accent-${escapeHtml(ch.accent || 'emerald')}">
+        <article class="glass-card glow-card tilt-card creative-card accent-${escapeHtml(ch.accent || 'emerald')}">
           <div class="creative-banner theme-${escapeHtml(ch.visualTheme)}">
+            ${
+              ch.coverImage
+                ? `<img src="${escapeHtml(ch.coverImage)}" alt="${escapeHtml(copy.name)}" class="creative-banner-img" loading="lazy" decoding="async" />`
+                : ''
+            }
+            <div class="creative-banner-scrim" aria-hidden="true"></div>
+            <div class="app-media-scanline" aria-hidden="true"></div>
             <div class="creative-banner-top">
               <span class="creative-badge">${escapeHtml(copy.badge)}</span>
               <span class="live-chip">
@@ -498,9 +462,6 @@ function renderCreativeCorner() {
               </span>
             </div>
             <h3 class="creative-banner-title">${escapeHtml(copy.name)}</h3>
-            <div class="creative-banner-art" aria-hidden="true">
-              <i data-lucide="${artIcon}" style="width: 84px; height: 84px;"></i>
-            </div>
           </div>
 
           <div class="creative-content">
@@ -564,26 +525,95 @@ function renderContactSection() {
   const grid = document.getElementById('contactGrid');
   if (!grid) return;
 
-  const hasVlogsLink = Boolean(SITE_CONFIG.vlogsYoutubeUrl || SITE_CONFIG.vlogsTiktokUrl);
-  const vlogsPrimaryUrl = SITE_CONFIG.vlogsYoutubeUrl || SITE_CONFIG.vlogsTiktokUrl;
+  const cards = [
+    {
+      accent: 'cyan',
+      icon: 'github',
+      title: t('contact.githubTitle'),
+      desc: t('contact.githubDesc'),
+      value: `@${SITE_CONFIG.githubUsername}`,
+      url: SITE_CONFIG.githubUrl,
+      cta: t('contact.openProfile'),
+    },
+    {
+      accent: 'rose',
+      icon: 'play',
+      title: t('contact.youtubeTitle'),
+      desc: t('contact.youtubeDesc'),
+      value: 'youtube.com/@WDJ_Vlogs',
+      url: SITE_CONFIG.vlogsYoutubeUrl,
+      cta: t('contact.watchNow'),
+    },
+    {
+      accent: 'emerald',
+      icon: 'camera',
+      title: t('contact.pexelsTitle'),
+      desc: t('contact.pexelsDesc'),
+      value: 'pexels.com/@wdjanuradha',
+      url: SITE_CONFIG.pexelsUrl,
+      cta: t('contact.openProfile'),
+    },
+    {
+      accent: 'violet',
+      icon: 'instagram',
+      title: t('contact.instagramTitle'),
+      desc: t('contact.instagramDesc'),
+      value: '@wdjanuradha',
+      url: SITE_CONFIG.instagramUrl,
+      cta: t('contact.openProfile'),
+    },
+    {
+      accent: 'teal',
+      icon: 'video',
+      title: t('contact.tiktokTitle'),
+      desc: t('contact.tiktokDesc'),
+      value: '@w.d.januradha',
+      url: SITE_CONFIG.tiktokUrl,
+      cta: t('contact.openProfile'),
+    },
+    {
+      accent: 'blue',
+      icon: 'globe',
+      title: t('contact.facebookTitle'),
+      desc: t('contact.facebookDesc'),
+      value: 'fb.com/wdj.anuradha',
+      url: SITE_CONFIG.facebookUrl,
+      cta: t('contact.openProfile'),
+    },
+    {
+      accent: 'sky',
+      icon: 'at-sign',
+      title: t('contact.twitterTitle'),
+      desc: t('contact.twitterDesc'),
+      value: '@wdjanuradha',
+      url: SITE_CONFIG.twitterUrl,
+      cta: t('contact.openProfile'),
+    },
+  ];
 
-  grid.innerHTML = `
-    <article class="glass-card glow-card contact-card accent-cyan">
-      <div class="contact-icon-wrap">
-        <i data-lucide="github" class="icon-md"></i>
-      </div>
-      <h3 class="contact-title">${escapeHtml(t('contact.githubTitle'))}</h3>
-      <p class="contact-desc">${escapeHtml(t('contact.githubDesc'))}</p>
-      <div class="contact-value">@${escapeHtml(SITE_CONFIG.githubUsername)}</div>
-      <div class="contact-action">
-        <a href="${escapeHtml(SITE_CONFIG.githubUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
-          <span>${escapeHtml(t('contact.openProfile'))}</span>
-          <i data-lucide="arrow-up-right" class="icon-xs"></i>
-        </a>
-      </div>
-    </article>
+  const socialHtml = cards
+    .map(
+      (c) => `
+        <article class="glass-card glow-card tilt-card contact-card accent-${c.accent}">
+          <div class="contact-icon-wrap">
+            <i data-lucide="${c.icon}" class="icon-md"></i>
+          </div>
+          <h3 class="contact-title">${escapeHtml(c.title)}</h3>
+          <p class="contact-desc">${escapeHtml(c.desc)}</p>
+          <div class="contact-value">${escapeHtml(c.value)}</div>
+          <div class="contact-action">
+            <a href="${escapeHtml(c.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
+              <span>${escapeHtml(c.cta)}</span>
+              <i data-lucide="arrow-up-right" class="icon-xs"></i>
+            </a>
+          </div>
+        </article>
+      `
+    )
+    .join('');
 
-    <article class="glass-card glow-card contact-card accent-indigo">
+  const emailCardHtml = `
+    <article class="glass-card glow-card tilt-card contact-card accent-indigo">
       <div class="contact-icon-wrap">
         <i data-lucide="mail" class="icon-md"></i>
       </div>
@@ -597,43 +627,9 @@ function renderContactSection() {
         </button>
       </div>
     </article>
-
-    <article class="glass-card glow-card contact-card accent-emerald">
-      <div class="contact-icon-wrap">
-        <i data-lucide="camera" class="icon-md"></i>
-      </div>
-      <h3 class="contact-title">${escapeHtml(t('contact.pexelsTitle'))}</h3>
-      <p class="contact-desc">${escapeHtml(t('contact.pexelsDesc'))}</p>
-      <div class="contact-value">pexels.com/@${escapeHtml(SITE_CONFIG.githubUsername)}</div>
-      <div class="contact-action">
-        <a href="${escapeHtml(SITE_CONFIG.pexelsUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
-          <span>${escapeHtml(t('contact.openProfile'))}</span>
-          <i data-lucide="arrow-up-right" class="icon-xs"></i>
-        </a>
-      </div>
-    </article>
-
-    <article class="glass-card glow-card contact-card accent-teal">
-      <div class="contact-icon-wrap">
-        <i data-lucide="compass" class="icon-md"></i>
-      </div>
-      <h3 class="contact-title">${escapeHtml(t('contact.vlogsTitle'))}</h3>
-      <p class="contact-desc">${escapeHtml(t('contact.vlogsDesc'))}</p>
-      <div class="contact-value">WDJ_Vlogs • Sri Lanka</div>
-      <div class="contact-action">
-        ${
-          hasVlogsLink
-            ? `<a href="${escapeHtml(vlogsPrimaryUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
-                <span>${escapeHtml(t('creative.visitChannel'))}</span>
-                <i data-lucide="arrow-up-right" class="icon-xs"></i>
-               </a>`
-            : `<button type="button" class="btn btn-sm btn-glass js-soon-platform">
-                <span>${escapeHtml(t('contact.channelSoon'))}</span>
-               </button>`
-        }
-      </div>
-    </article>
   `;
+
+  grid.innerHTML = socialHtml + emailCardHtml;
 }
 
 async function copyContactEmail() {
@@ -700,6 +696,20 @@ function populateModalContent(projectId) {
   const launchBtn = document.getElementById('modalLaunchBtn');
   const repoBtn = document.getElementById('modalRepoBtn');
   const fallbackLink = document.getElementById('previewFallbackLink');
+  const coverBanner = document.getElementById('modalCoverBanner');
+  const coverImg = document.getElementById('modalCoverImg');
+  const hudCode = document.getElementById('modalHudCode');
+
+  if (coverBanner && coverImg) {
+    if (project.coverImage) {
+      coverImg.src = project.coverImage;
+      coverImg.alt = copy.title;
+      if (hudCode) hudCode.textContent = project.hudCode || 'WDJ // APP';
+      coverBanner.hidden = false;
+    } else {
+      coverBanner.hidden = true;
+    }
+  }
 
   if (iconWell) {
     iconWell.className = `modal-icon-well accent-${project.accent || 'cyan'}`;
@@ -1236,6 +1246,7 @@ function init() {
   bindEvents();
   initScrollEffects();
   initGlowTracking();
+  initMotionGraphics();
   // Ensure deferred Lucide icons render even if script loads after module eval
   window.addEventListener('load', refreshIcons);
 }

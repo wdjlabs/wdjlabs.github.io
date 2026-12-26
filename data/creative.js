@@ -4,7 +4,7 @@
  * EASY MAINTENANCE:
  * - Set `visible: false` to hide any channel without modifying layout code.
  * - Set `featured: true` to highlight a channel.
- * - Add new platform links inside `platforms` anytime (leave url: "" to display a "Coming Soon" pill).
+ * - Add or update platform links inside `data/config.js`.
  */
 
 import { SITE_CONFIG } from './config.js';
@@ -16,6 +16,7 @@ export const CREATIVE_CHANNELS = [
     featured: true,
     accent: 'emerald',
     visualTheme: 'vlogs',
+    coverImage: './assets/creative/wdj-vlogs.jpg',
     icon: 'compass',
     en: {
       name: 'WDJ_Vlogs',
@@ -23,7 +24,7 @@ export const CREATIVE_CHANNELS = [
       tagline: 'Cinematic solo travel stories across Sri Lanka’s hidden heritage & wild landscapes.',
       description:
         'From misty highland ridges and ancient ruins to quiet coastal roads, WDJ_Vlogs documents authentic solo exploration across Sri Lanka — capturing unscripted journeys, local culture, and scenic trails.',
-      highlights: ['Sri Lanka Heritage', 'Solo Exploration', 'Scenic Trails'],
+      highlights: ['Sri Lanka Heritage', 'Solo Exploration', '4K Scenic Trails'],
     },
     si: {
       name: 'WDJ_Vlogs',
@@ -42,7 +43,17 @@ export const CREATIVE_CHANNELS = [
       {
         name: 'TikTok',
         brand: 'tiktok',
-        url: SITE_CONFIG.vlogsTiktokUrl,
+        url: SITE_CONFIG.tiktokUrl,
+      },
+      {
+        name: 'Instagram',
+        brand: 'instagram',
+        url: SITE_CONFIG.instagramUrl,
+      },
+      {
+        name: 'Facebook',
+        brand: 'facebook',
+        url: SITE_CONFIG.facebookUrl,
       },
     ],
   },
@@ -52,6 +63,7 @@ export const CREATIVE_CHANNELS = [
     featured: true,
     accent: 'cyan',
     visualTheme: 'pexels',
+    coverImage: './assets/creative/pexels-studio.jpg',
     icon: 'camera',
     en: {
       name: 'Pexels Photography & Visuals',
@@ -74,6 +86,11 @@ export const CREATIVE_CHANNELS = [
         name: 'Pexels',
         brand: 'pexels',
         url: SITE_CONFIG.pexelsUrl,
+      },
+      {
+        name: 'Instagram',
+        brand: 'instagram',
+        url: SITE_CONFIG.instagramUrl,
       },
     ],
   },

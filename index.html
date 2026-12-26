@@ -58,9 +58,11 @@
   <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
 </head>
 <body>
-  <!-- Ambient Spatial Background Canvas -->
+  <!-- Ambient Spatial Background Canvas + Live Motion Graphics -->
   <div class="ambient-bg" aria-hidden="true">
+    <canvas id="motionCanvas" class="motion-canvas"></canvas>
     <div class="ambient-grid"></div>
+    <div class="ambient-horizon"></div>
     <div class="ambient-orb orb-cyan"></div>
     <div class="ambient-orb orb-indigo"></div>
     <div class="ambient-orb orb-emerald"></div>
@@ -382,6 +384,13 @@
       <div class="modal-body">
         <!-- Overview Panel -->
         <div class="modal-panel" id="modalOverviewPanel">
+          <div class="modal-cover-banner" id="modalCoverBanner" hidden>
+            <img id="modalCoverImg" src="" alt="" loading="eager" />
+            <div class="modal-cover-overlay">
+              <span class="hud-code-chip" id="modalHudCode"></span>
+            </div>
+          </div>
+
           <div class="modal-info-grid">
             <div class="modal-info-box">
               <h3 class="modal-section-label">

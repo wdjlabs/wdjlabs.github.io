@@ -13,9 +13,11 @@ export const SITE_CONFIG = {
   githubUsername: 'wdjanuradha',
   githubUrl: 'https://github.com/wdjanuradha',
   pexelsUrl: 'https://www.pexels.com/@wdjanuradha/',
-  // Paste your WDJ_Vlogs channel URLs when ready (leave empty string "" to show Coming Soon badge):
-  vlogsYoutubeUrl: '',
-  vlogsTiktokUrl: '',
+  vlogsYoutubeUrl: 'https://www.youtube.com/@WDJ_Vlogs',
+  tiktokUrl: 'https://www.tiktok.com/@w.d.januradha',
+  instagramUrl: 'https://www.instagram.com/wdjanuradha',
+  twitterUrl: 'https://twitter.com/wdjanuradha',
+  facebookUrl: 'https://web.facebook.com/wdj.anuradha/',
   defaultLang: 'en',
   defaultTheme: 'dark',
 };

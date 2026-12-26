@@ -1,0 +1,494 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#06080F" id="metaThemeColor" />
+
+  <title>WDJ Labs — Personal Tech Hub &amp; Digital Studio by Janith Anuradha</title>
+  <meta name="description" content="WDJ Labs by Janith Anuradha — Interactive Web App Hub featuring practical AI web apps, mobile-first PWAs, Sri Lankan GIS utilities, and digital storytelling." />
+  <meta name="author" content="Janith Anuradha" />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://wdjlabs.github.io/" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="WDJ Labs" />
+  <meta property="og:title" content="WDJ Labs — Personal Tech Hub &amp; Digital Studio by Janith Anuradha" />
+  <meta property="og:description" content="Explore free browser-based AI tools, mobile-first PWAs, Sri Lankan geospatial converters, and digital creative studio projects by Janith Anuradha." />
+  <meta property="og:url" content="https://wdjlabs.github.io/" />
+  <meta property="og:image" content="https://wdjlabs.github.io/assets/profile.jpg" />
+  <meta property="og:image:alt" content="Janith Anuradha — Founder of WDJ Labs" />
+
+  <!-- Twitter / X Cards -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WDJ Labs — Personal Tech Hub &amp; Digital Studio" />
+  <meta name="twitter:description" content="Practical AI web apps, mobile-first PWAs, interactive utilities, and creative visuals by Janith Anuradha." />
+  <meta name="twitter:image" content="https://wdjlabs.github.io/assets/profile.jpg" />
+
+  <!-- Crisp Inline SVG WDJ Monogram Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2306b6d4'/%3E%3Cstop offset='55%25' stop-color='%236366f1'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%2306080f'/%3E%3Crect x='3' y='3' width='58' height='58' rx='13' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Cpath d='M13 21 L20.5 44 L27.5 27 L34.5 44 L42 21' fill='none' stroke='url(%23g)' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M45 21 H50 C53 21 55 24 55 32.5 C55 41 53 44 50 44 H45 Z' fill='none' stroke='%23e2e8f0' stroke-width='3' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <!-- Zero-FOWT Theme & Language Bootstrap -->
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('wdjlabs_theme');
+        var theme = savedTheme === 'light' || savedTheme === 'dark' ? savedTheme : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('metaThemeColor');
+        if (meta) meta.setAttribute('content', theme === 'light' ? '#F4F7FB' : '#06080F');
+        var savedLang = localStorage.getItem('wdjlabs_lang');
+        if (savedLang === 'si' || savedLang === 'en') {
+          document.documentElement.setAttribute('lang', savedLang);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Fonts: Plus Jakarta Sans, JetBrains Mono, Noto Sans Sinhala -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+Sinhala:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./css/styles.css" />
+
+  <!-- Lucide Icons (UMD) -->
+  <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+</head>
+<body>
+  <!-- Ambient Spatial Background Canvas -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="ambient-grid"></div>
+    <div class="ambient-orb orb-cyan"></div>
+    <div class="ambient-orb orb-indigo"></div>
+    <div class="ambient-orb orb-emerald"></div>
+  </div>
+
+  <!-- A. Floating Glass Navbar -->
+  <header class="navbar-wrapper" id="top">
+    <nav class="navbar glass-surface" aria-label="Main Navigation">
+      <a href="#home" class="brand-lockup" aria-label="WDJ Labs Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="wdjLogoGrad" x1="0" y1="0" x2="40" y2="40" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#06B6D4" />
+                <stop offset="52%" stop-color="#6366F1" />
+                <stop offset="100%" stop-color="#10B981" />
+              </linearGradient>
+            </defs>
+            <rect x="1.5" y="1.5" width="37" height="37" rx="11" fill="currentColor" fill-opacity="0.06" stroke="url(#wdjLogoGrad)" stroke-width="1.8" />
+            <path d="M9.5 13.5L14.2 26.5L19.5 16L24.8 26.5L29.5 13.5" stroke="url(#wdjLogoGrad)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="31.5" cy="26.5" r="2.1" fill="#10B981" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">WDJ Labs</span>
+          <span class="brand-sub">OS // 2026</span>
+        </span>
+      </a>
+
+      <ul class="nav-links" role="list">
+        <li><a href="#home" class="nav-link active" data-section="home" data-i18n="nav.home">Home</a></li>
+        <li><a href="#apps" class="nav-link" data-section="apps" data-i18n="nav.apps">App Hub</a></li>
+        <li><a href="#creative" class="nav-link" data-section="creative" data-i18n="nav.creative">Creative Corner</a></li>
+        <li><a href="#about" class="nav-link" data-section="about" data-i18n="nav.about">About</a></li>
+        <li><a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">Contact</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button type="button" class="cmd-trigger" id="openCmdBtn" aria-label="Quick Search">
+          <i data-lucide="search" class="icon-sm"></i>
+          <span class="cmd-trigger-label" data-i18n="nav.searchTrigger">Search</span>
+          <kbd class="kbd-chip" id="navShortcutKbd">Ctrl+K</kbd>
+        </button>
+
+        <button type="button" class="lang-toggle" id="langToggleBtn" aria-label="Switch Language">
+          <span class="lang-pill" data-lang="en">EN</span>
+          <span class="lang-pill" data-lang="si">සිංහල</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="themeToggleBtn" aria-label="Toggle color theme">
+          <i data-lucide="sun" class="icon-sm theme-icon-sun"></i>
+          <i data-lucide="moon" class="icon-sm theme-icon-moon"></i>
+        </button>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Open navigation menu">
+          <i data-lucide="menu" class="icon-sm menu-icon-open"></i>
+          <i data-lucide="x" class="icon-sm menu-icon-close"></i>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Navigation Drawer -->
+    <div class="mobile-drawer glass-surface" id="mobileDrawer" hidden>
+      <div class="mobile-drawer-links">
+        <a href="#home" class="mobile-link" data-section="home" data-i18n="nav.home">Home</a>
+        <a href="#apps" class="mobile-link" data-section="apps" data-i18n="nav.apps">App Hub</a>
+        <a href="#creative" class="mobile-link" data-section="creative" data-i18n="nav.creative">Creative Corner</a>
+        <a href="#about" class="mobile-link" data-section="about" data-i18n="nav.about">About</a>
+        <a href="#contact" class="mobile-link" data-section="contact" data-i18n="nav.contact">Contact</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- B. Hero Section (Personal Portrait + Command Header) -->
+    <section class="hero-section container" id="home">
+      <div class="hero-grid">
+        <div class="hero-content reveal">
+          <div class="eyebrow-pill">
+            <span class="status-dot pulse-emerald"></span>
+            <span data-i18n="hero.eyebrow">Personal Tech Hub &amp; Digital Studio</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span data-i18n="hero.headlineStart">Building Practical</span>
+            <span class="text-gradient" data-i18n="hero.headlineAccent">AI Web Apps, PWAs</span>
+            <span data-i18n="hero.headlineEnd">&amp; Digital Stories.</span>
+          </h1>
+
+          <p class="hero-subtitle" data-i18n="hero.subtitle">
+            Welcome to WDJ Labs — the interactive software workshop and creative corner of Janith Anuradha. Every tool here is engineered to run directly in your browser with zero paywalls.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#apps" class="btn btn-primary">
+              <span data-i18n="hero.ctaPrimary">Explore App Hub</span>
+              <i data-lucide="arrow-down-right" class="icon-sm"></i>
+            </a>
+            <button type="button" class="btn btn-glass" id="heroCmdBtn">
+              <i data-lucide="terminal" class="icon-sm"></i>
+              <span data-i18n="hero.ctaSecondary">Quick Search</span>
+              <kbd class="kbd-chip" id="heroShortcutKbd">Ctrl+K</kbd>
+            </button>
+          </div>
+
+          <!-- Dynamic Auto-Calculated Stat Pills -->
+          <div class="hero-stats" id="heroStats" aria-label="WDJ Labs live metrics"></div>
+        </div>
+
+        <!-- Stylized Personal Profile Photo Card -->
+        <div class="hero-profile-wrap reveal" style="--reveal-delay: 120ms;">
+          <div class="profile-card-shell">
+            <div class="profile-halo" aria-hidden="true"></div>
+            <div class="profile-card glass-card glow-card">
+              <div class="profile-photo-frame" id="profilePhotoFrame">
+                <img
+                  src="./assets/profile.jpg"
+                  alt="Janith Anuradha — Founder of WDJ Labs"
+                  class="profile-photo"
+                  id="profilePhotoImg"
+                  loading="eager"
+                  decoding="async"
+                />
+                <div class="profile-fallback" id="profileFallback" aria-hidden="true">
+                  <span>WDJ</span>
+                </div>
+                <div class="profile-photo-vignette" aria-hidden="true"></div>
+              </div>
+
+              <!-- Floating Micro-Badges -->
+              <div class="floating-badge badge-top-left glass-pill">
+                <i data-lucide="sparkles" class="icon-xs text-cyan"></i>
+                <span data-i18n="hero.profile.badgeBuilder">Web &amp; AI Builder</span>
+              </div>
+              <div class="floating-badge badge-top-right glass-pill">
+                <i data-lucide="map-pin" class="icon-xs text-emerald"></i>
+                <span data-i18n="hero.profile.badgeLocation">Sri Lanka</span>
+              </div>
+
+              <div class="profile-meta">
+                <div>
+                  <div class="profile-name" data-i18n="hero.profile.role">Janith Anuradha</div>
+                  <div class="profile-role" data-i18n="hero.profile.title">Founder • WDJ Labs</div>
+                </div>
+                <span class="live-chip">
+                  <span class="status-dot pulse-emerald"></span>
+                  <span data-i18n="hero.profile.badgeStatus">Building Open Tools</span>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- C. Interactive Web App Hub (Bento Grid Showcase — Centerpiece) -->
+    <section class="section container" id="apps">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">
+          <i data-lucide="layout-grid" class="icon-xs"></i>
+          <span data-i18n="apps.eyebrow">Interactive Web App Hub</span>
+        </div>
+        <h2 class="section-title" data-i18n="apps.title">Shipped Web Applications</h2>
+        <p class="section-subtitle" data-i18n="apps.subtitle">
+          From real-time 3D AI tutors and smart dashcam PWAs to precision Sri Lankan geospatial converters and tactical vision utilities.
+        </p>
+      </div>
+
+      <!-- Filter Pills & Instant Search Toolbar -->
+      <div class="hub-toolbar glass-surface reveal">
+        <div class="category-pills" id="categoryPills" role="tablist" aria-label="App Categories"></div>
+
+        <div class="search-box">
+          <i data-lucide="search" class="icon-sm search-icon"></i>
+          <input
+            type="search"
+            id="appSearchInput"
+            class="search-input"
+            placeholder="Filter apps by name, feature, or tech stack..."
+            autocomplete="off"
+            aria-label="Filter web applications"
+          />
+          <button type="button" class="search-clear-btn" id="clearSearchBtn" hidden aria-label="Clear search">
+            <i data-lucide="x" class="icon-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Featured Flagship Bento Row -->
+      <div class="bento-group" id="featuredGroup">
+        <div class="bento-group-header">
+          <span class="bento-group-dot dot-cyan"></span>
+          <span class="bento-group-label" data-i18n="apps.featuredLabel">Flagship Spotlight</span>
+        </div>
+        <div class="bento-featured-grid" id="featuredAppsGrid"></div>
+      </div>
+
+      <!-- Standard Bento Grid -->
+      <div class="bento-group" id="standardGroup">
+        <div class="bento-group-header">
+          <span class="bento-group-dot dot-indigo"></span>
+          <span class="bento-group-label" data-i18n="apps.moreAppsLabel">Utilities &amp; Specialized Tools</span>
+        </div>
+        <div class="bento-standard-grid" id="standardAppsGrid"></div>
+      </div>
+
+      <!-- Empty State -->
+      <div class="empty-state glass-card" id="appsEmptyState" hidden>
+        <div class="empty-icon">
+          <i data-lucide="search-x" class="icon-lg"></i>
+        </div>
+        <h3 data-i18n="apps.emptyTitle">No matching web apps found</h3>
+        <p data-i18n="apps.emptySubtitle">Try clearing your search query or selecting another category filter.</p>
+        <button type="button" class="btn btn-glass" id="resetFiltersBtn" data-i18n="apps.resetFilters">Reset Filters</button>
+      </div>
+    </section>
+
+    <!-- E. Digital Creative Corner -->
+    <section class="section container" id="creative">
+      <div class="section-header reveal">
+        <div class="section-eyebrow eyebrow-emerald">
+          <i data-lucide="clapperboard" class="icon-xs"></i>
+          <span data-i18n="creative.eyebrow">Digital Creative Corner</span>
+        </div>
+        <h2 class="section-title" data-i18n="creative.title">Visual Storytelling &amp; Media Studio</h2>
+        <p class="section-subtitle" data-i18n="creative.subtitle">
+          Beyond software engineering — exploring Sri Lanka through solo travel cinema and contributing free high-resolution photography to the creative community.
+        </p>
+      </div>
+
+      <div class="creative-bento-grid" id="creativeGrid"></div>
+    </section>
+
+    <!-- F. About & Tech Stack Section -->
+    <section class="section container" id="about">
+      <div class="section-header reveal">
+        <div class="section-eyebrow eyebrow-indigo">
+          <i data-lucide="cpu" class="icon-xs"></i>
+          <span data-i18n="about.eyebrow">About WDJ Labs</span>
+        </div>
+        <h2 class="section-title" data-i18n="about.title">Engineered for Everyday Utility &amp; Curiosity</h2>
+      </div>
+
+      <div class="about-bento-grid">
+        <article class="glass-card glow-card about-story-card reveal">
+          <p class="about-lead" data-i18n="about.lead"></p>
+          <p class="about-body" data-i18n="about.body"></p>
+          <div class="pillars-grid" id="aboutPillarsGrid"></div>
+        </article>
+
+        <aside class="glass-card glow-card about-stack-card reveal" style="--reveal-delay: 90ms;">
+          <div class="stack-card-head">
+            <i data-lucide="layers" class="icon-sm text-cyan"></i>
+            <h3 data-i18n="about.stackTitle">Core Tech Stack &amp; Ecosystem</h3>
+          </div>
+          <div class="stack-groups" id="techStackGroups"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- G. Connect Section -->
+    <section class="section container" id="contact">
+      <div class="section-header reveal">
+        <div class="section-eyebrow">
+          <i data-lucide="send" class="icon-xs"></i>
+          <span data-i18n="contact.eyebrow">Connect &amp; Collaborate</span>
+        </div>
+        <h2 class="section-title" data-i18n="contact.title">Let’s Build Something Useful</h2>
+        <p class="section-subtitle" data-i18n="contact.subtitle">
+          Have feedback on an app, an idea for a collaboration, or just want to say hello? Reach out through any of the channels below.
+        </p>
+      </div>
+
+      <div class="contact-bento-grid" id="contactGrid"></div>
+    </section>
+  </main>
+
+  <!-- Minimal Refined Footer -->
+  <footer class="site-footer container">
+    <div class="footer-inner glass-surface">
+      <div class="footer-left">
+        <span class="footer-copy" data-i18n="footer.copyright">© 2026 WDJ Labs — Crafted by Janith Anuradha</span>
+        <span class="footer-sub" data-i18n="footer.builtWith">Zero-Backend Static Architecture • Hosted on GitHub Pages</span>
+      </div>
+      <a href="#top" class="footer-top-btn">
+        <span data-i18n="footer.backToTop">Back to Top</span>
+        <i data-lucide="arrow-up" class="icon-xs"></i>
+      </a>
+    </div>
+  </footer>
+
+  <!-- D. App Deep-Dive Inspector Modal -->
+  <div class="modal-backdrop" id="appModal" role="dialog" aria-modal="true" aria-labelledby="modalAppTitle" hidden>
+    <div class="modal-sheet glass-surface">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <div class="modal-icon-well" id="modalIconWell"></div>
+          <div>
+            <div class="modal-badges-row" id="modalBadgesRow"></div>
+            <h2 class="modal-title" id="modalAppTitle">App Title</h2>
+          </div>
+        </div>
+        <button type="button" class="icon-btn modal-close-btn" id="closeModalBtn" aria-label="Close inspector">
+          <i data-lucide="x" class="icon-sm"></i>
+        </button>
+      </div>
+
+      <div class="modal-tabs" role="tablist">
+        <button type="button" class="modal-tab active" role="tab" aria-selected="true" data-tab="overview" id="tabOverviewBtn">
+          <i data-lucide="file-text" class="icon-xs"></i>
+          <span data-i18n="modal.tabOverview">Overview</span>
+        </button>
+        <button type="button" class="modal-tab" role="tab" aria-selected="false" data-tab="preview" id="tabPreviewBtn">
+          <i data-lucide="monitor-play" class="icon-xs"></i>
+          <span data-i18n="modal.tabPreview">Live Preview</span>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Overview Panel -->
+        <div class="modal-panel" id="modalOverviewPanel">
+          <div class="modal-info-grid">
+            <div class="modal-info-box">
+              <h3 class="modal-section-label">
+                <i data-lucide="sparkles" class="icon-xs text-cyan"></i>
+                <span data-i18n="modal.whatItDoes">What It Does</span>
+              </h3>
+              <p id="modalWhatItDoes"></p>
+            </div>
+            <div class="modal-info-box">
+              <h3 class="modal-section-label">
+                <i data-lucide="lightbulb" class="icon-xs text-emerald"></i>
+                <span data-i18n="modal.whyIBuilt">Why I Built It</span>
+              </h3>
+              <p id="modalWhyIBuilt"></p>
+            </div>
+          </div>
+
+          <div class="modal-features-wrap">
+            <h3 class="modal-section-label">
+              <i data-lucide="check-circle-2" class="icon-xs text-indigo"></i>
+              <span data-i18n="modal.keyFeatures">Key Features</span>
+            </h3>
+            <ul class="modal-features-list" id="modalFeaturesList"></ul>
+          </div>
+
+          <div class="modal-tech-wrap">
+            <h3 class="modal-section-label">
+              <i data-lucide="code-2" class="icon-xs text-cyan"></i>
+              <span data-i18n="modal.techStack">Technology Stack</span>
+            </h3>
+            <div class="tech-tag-row" id="modalTechStack"></div>
+          </div>
+        </div>
+
+        <!-- Sandboxed Live Preview Panel -->
+        <div class="modal-panel" id="modalPreviewPanel" hidden>
+          <div class="preview-notice">
+            <div class="preview-notice-text">
+              <i data-lucide="info" class="icon-xs text-cyan"></i>
+              <span data-i18n="modal.previewNotice"></span>
+            </div>
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary" id="previewFallbackLink">
+              <span data-i18n="modal.openFullTab">Open Full App</span>
+              <i data-lucide="external-link" class="icon-xs"></i>
+            </a>
+          </div>
+          <div class="preview-frame-shell">
+            <div class="preview-loader" id="previewLoader">
+              <span class="spinner"></span>
+              <span data-i18n="modal.loadingPreview">Loading live application preview...</span>
+            </div>
+            <iframe
+              id="modalPreviewIframe"
+              title="Application Live Preview"
+              sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
+              referrerpolicy="no-referrer"
+            ></iframe>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-glass" id="modalRepoBtn" hidden>
+          <i data-lucide="github" class="icon-sm"></i>
+          <span data-i18n="modal.viewSource">GitHub Repo</span>
+        </a>
+        <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" id="modalLaunchBtn">
+          <span data-i18n="modal.launchLive">Launch Live App</span>
+          <i data-lucide="arrow-up-right" class="icon-sm"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Command Palette Modal (Ctrl+K / Cmd+K) -->
+  <div class="cmd-backdrop" id="cmdPalette" role="dialog" aria-modal="true" aria-label="Quick Command Search" hidden>
+    <div class="cmd-sheet glass-surface">
+      <div class="cmd-input-row">
+        <i data-lucide="search" class="icon-sm text-cyan"></i>
+        <input
+          type="text"
+          id="cmdInput"
+          class="cmd-input"
+          placeholder="Search apps, creative channels, tech stack, or actions..."
+          autocomplete="off"
+          aria-label="Command search input"
+        />
+        <button type="button" class="kbd-chip cmd-esc-btn" id="cmdCloseBtn">ESC</button>
+      </div>
+
+      <div class="cmd-results" id="cmdResults" role="listbox"></div>
+
+      <div class="cmd-footer">
+        <div class="cmd-hints">
+          <span><kbd class="kbd-mini">↑</kbd><kbd class="kbd-mini">↓</kbd> <span data-i18n="command.navigateHint">Navigate</span></span>
+          <span><kbd class="kbd-mini">↵</kbd> <span data-i18n="command.openHint">Open</span></span>
+          <span><kbd class="kbd-mini">ESC</kbd> <span data-i18n="modal.close">Close</span></span>
+        </div>
+        <span class="cmd-brand">WDJ Labs Command</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Main ES Module Entry -->
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

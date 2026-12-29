@@ -509,4 +509,165 @@ export const PROJECTS = [
       ],
     },
   },
+  {
+    id: 'voicebrief-ai',
+    visible: true,
+    featured: true,
+    accent: 'violet',
+    icon: 'mic',
+    coverImage: './assets/apps/voicebrief-ai.jpg',
+    hudCode: 'BYOK GEMINI // AUDIO AI',
+    categories: ['ai', 'pwa'],
+    primaryCategory: 'ai',
+    statusBadges: ['Live', 'PWA', 'AI Powered'],
+    liveUrl: 'https://wdjanuradha.github.io/voicebrief-ai/',
+    repoUrl: 'https://github.com/wdjanuradha/voicebrief-ai',
+    techStack: ['Gemini REST API', 'PWA', 'MediaRecorder', 'Web Audio', 'ES6 Modules'],
+    en: {
+      title: 'VoiceBrief AI',
+      tagline:
+        '100% client-side BYOK Gemini Sinhala & English audio transcription studio, live recorder, and Word/PDF exporter PWA.',
+      whatItDoes:
+        'VoiceBrief AI (හඬ පිටපත් AI) transcribes single or multi-clip audio directly in the browser via Google Gemini REST API—producing pure Sinhala Unicode preserving mixed English terms, speaker diarization, clickable timestamps, AI-drafted official letters, and Sinhala-safe MS Word/PDF documents.',
+      whyIBuilt:
+        'Transcribing Sinhala voice notes and meetings accurately without sending sensitive recordings to third-party servers or breaking Sinhala ligatures in Word/PDF exports was a constant pain point. I engineered a zero-server BYOK studio that works seamlessly on desktop and mobile.',
+      features: [
+        '100% zero-server BYOK privacy—your Gemini API key stays in localStorage with dynamic available-model loading',
+        'High-accuracy Sinhala Unicode & English verbatim transcription with speaker diarization and clickable [MM:SS] timestamp sync',
+        'Multi-audio batch processing (up to 50MB via Gemini Files API resumable upload) with Combined Master Summary synthesis',
+        'Built-in live voice recorder with real-time canvas frequency visualizer, Pause/Resume, and sticky playback speed controls',
+        'AI Action Studio generating Sri Lankan Official Letters (නිල ලිපි), Meeting Minutes, WhatsApp updates & Sinhala-safe Word (.doc) / Print-to-PDF exports',
+      ],
+    },
+    si: {
+      title: 'VoiceBrief AI (හඬ පිටපත් AI)',
+      tagline:
+        'සර්වර් රහිත Gemini සිංහල සහ ඉංග්‍රීසි හඬ පිටපත්කරණය, සජීවී පටිගත කිරීම සහ Word/PDF අපනයන PWA මැදිරිය.',
+      whatItDoes:
+        'VoiceBrief AI යනු Google Gemini API භාවිතයෙන් හඬ පට සහ සජීවී පටිගත කිරීම් පැහැදිලි සිංහල යුනිකෝඩ් සහ මිශ්‍ර ඉංග්‍රීසි වචන නිවැරදිව පිටපත් කර, කථිකයන් වෙන් කර, නිල ලිපි සහ සාරාංශ සකසන 100% පුද්ගලික වෙබ් මැදිරියකි.',
+      whyIBuilt:
+        'රහස්‍ය හඬ පට තෙවන පාර්ශ්ව සර්වර් වෙත යැවීමකින් තොරව සහ සිංහල අකුරු බිඳී නොයන MS Word හා PDF වාර්තා ක්ෂණිකව සකස් කරගැනීම සඳහා මෙම BYOK මැදිරිය නිර්මාණය කළෙමි.',
+      features: [
+        '100% සර්වර් රහිත BYOK පෞද්ගලිකත්වය — ඔබගේ Gemini API යතුර උපාංගය තුළම සුරැකී පවතී',
+        'සිංග්ලිෂ් නොවන පිරිසිදු සිංහල යුනිකෝඩ් සහ ඉංග්‍රීසි වචන සහිත [MM:SS] වේලා සටහන් පිටපත්කරණය',
+        'හඬ ගොනු කිහිපයක් (50MB දක්වා) එකවර සැකසීම සහ ඒකාබද්ධ ප්‍රධාන සාරාංශය (Master Summary)',
+        'සජීවී ශබ්ද තරංග ප්‍රස්තාර සහිත බ්‍රව්සර් හඬ පටිගත කිරීම සහ 0.75x–2x වාදන පාලනය',
+        'නිල ලිපි, රැස්වීම් වාර්තා, WhatsApp සාරාංශ, සිංහල/ඉංග්‍රීසි/දෙමළ පරිවර්තන සහ අකුරු නොබිඳෙන Word (.doc) / PDF අපනයනය',
+      ],
+    },
+  },
+  {
+    id: 'lanka-marksman',
+    visible: true,
+    featured: true,
+    accent: 'rose',
+    icon: 'crosshair',
+    coverImage: './assets/apps/lanka-marksman.jpg',
+    hudCode: 'CANVAS 2D // 20 LEVELS',
+    categories: ['games'],
+    primaryCategory: 'games',
+    statusBadges: ['Live', 'HTML5 Game'],
+    liveUrl: 'https://wdjanuradha.github.io/lanka-marksman/',
+    repoUrl: 'https://github.com/wdjanuradha/lanka-marksman',
+    techStack: ['HTML5 Canvas 2D', 'Web Audio API', 'Custom SVG Weapons', 'ES6 Modules', 'LocalStorage'],
+    en: {
+      title: 'Lanka Marksman',
+      tagline:
+        'High-graphics bilingual HTML5 shooting & archery web game with 20 levels, 8 weapons, wind physics & 2.2x sniper zoom.',
+      whatItDoes:
+        'Lanka Marksman is a 100% static High-DPI Canvas 2D shooting and archery game spanning 4 scenic chapters, 20 progressive levels, 8 unlockable firearms and bows, crosswind ballistics, procedural Web Audio SFX, and downloadable PNG score cards.',
+      whyIBuilt:
+        'Built to deliver a fast, console-feel shooting and archery challenge straight inside desktop and mobile browsers—complete with bilingual English/Sinhala support, custom vector weapon art, and an island-wide Sri Lankan leaderboard.',
+      howToPlay: [
+        'Desktop: Mouse to aim, Left-Click to shoot / hold to draw bow, Right-Click or Shift for 2.2x Sniper Scope, R to reload, 1–8 or Scroll to switch weapons, P / Esc to pause.',
+        'Mobile & Tablet: Drag left/center screen for precision offset aim, use the right-thumb Fire / Draw tension ring, plus dedicated Reload & Scope controls.',
+        'Watch highland wind flags in Archery Sanctuary and avoid red "No-Shoot" danger wedges during Carnival Spin.',
+      ],
+      features: [
+        '4 scenic chapters across 20 progressive levels plus Endless Arcade Mode',
+        '8 unlockable weapons including Tactical Pistol, .357 Revolver, Recurve & Compound Bows, Shotgun, SMG, and Heavy .50 Sniper Rifle',
+        'Dynamic crosswind and arrow-arc physics with 2.2x optical sniper zoom and slow-motion steady aim',
+        'Bilingual English / සිංහල interface, procedural Web Audio sound synthesis, and responsive touch + mouse controls',
+        'Sri Lankan regional leaderboard, JSON save backup/restore, and viral downloadable PNG Score Cards',
+      ],
+    },
+    si: {
+      title: 'ලංකා මාර්ක්ස්මන් (Lanka Marksman)',
+      tagline:
+        'මට්ටම් 20ක්, ආයුධ 8ක්, සුළං භෞතික විද්‍යාව සහ 2.2x ස්නයිපර් සූම් සහිත ද්විභාෂා වෙඩි තැබීමේ සහ දුනු ශිල්ප වෙබ් ක්‍රීඩාව.',
+      whatItDoes:
+        'Lanka Marksman යනු දර්ශනීය පරිච්ඡේද 4ක් හරහා මට්ටම් 20ක්, අගුළු හැරිය හැකි තුවක්කු හා දුනු 8ක්, සුළං භෞතික විද්‍යාව සහ ශ්‍රී ලංකා ලකුණු පුවරුවක් සහිත High-DPI HTML5 Canvas 2D ක්‍රීඩාවකි.',
+      whyIBuilt:
+        'අමතර ඇප් ස්ථාපනයකින් තොරව පරිගණක සහ ජංගම බ්‍රව්සරයෙන්ම සුමට ග්‍රැෆික්, සිංහල/ඉංග්‍රීසි භාෂා සහය සහ තරඟකාරී ලකුණු පුවරුවක් සහිත වෙඩි තැබීමේ අත්දැකීමක් ලබා දීමට මෙය නිර්මාණය කළෙමි.',
+      howToPlay: [
+        'පරිගණකය: මවුසයෙන් ඉලක්ක කර වම් ක්ලික් මගින් වෙඩි තබන්න (දුන්න ඇදීමට ඔබාගෙන සිටින්න), දකුණු ක්ලික්/Shift මගින් 2.2x Sniper Scope, R මගින් Reload, 1–8 මගින් ආයුධ මාරු කරන්න.',
+        'ජංගම දුරකථනය: වම්/මැද තිරය ඇද ඉලක්කය සකසා දකුණු ඇඟිල්ලෙන් FIRE / DRAW බොත්තම භාවිතා කරන්න.',
+        'කඳුකර දුනු විදීමේදී සුළං කොඩියේ දිශාව සලකා ඉලක්ක කරන්න.',
+      ],
+      features: [
+        'පරිච්ඡේද 4ක් යටතේ මට්ටම් 20ක් සහ Endless Arcade ක්‍රමය',
+        'පිස්තෝල, දුනු 2ක්, ෂොට්ගන්, SMG සහ .50 ස්නයිපර් රයිෆලය ඇතුළු ආයුධ 8ක්',
+        'සජීවී සුළං බලපෑම, ඊතල ගමන් පථ භෞතික විද්‍යාව සහ 2.2x ස්නයිපර් සූම් පහසුකම',
+        'ඉංග්‍රීසි / සිංහල ද්විභාෂා UI සහ Web Audio ශබ්ද පද්ධතිය',
+        'ශ්‍රී ලංකා ලකුණු පුවරුව, JSON උපස්ථ සහ බාගත හැකි PNG Score Cards',
+      ],
+    },
+  },
+  {
+    id: 'vana-rakshaka',
+    visible: true,
+    featured: true,
+    accent: 'emerald',
+    icon: 'trees',
+    coverImage: './assets/apps/vana-rakshaka.jpg',
+    hudCode: 'THREE.JS // 3D WILDLIFE',
+    categories: ['games'],
+    primaryCategory: 'games',
+    statusBadges: ['Live', '3D Game'],
+    liveUrl: 'https://wdjanuradha.github.io/Vana_Rakshaka_Mission_Kavantissa/',
+    repoUrl: 'https://github.com/wdjanuradha/Vana_Rakshaka_Mission_Kavantissa',
+    techStack: ['Three.js', 'WebGL 3D', 'Sinhala Voiceover', 'Canvas Radar', 'ES6 Modules'],
+    en: {
+      title: 'Vana Rakshaka: Legacy of Kavantissa',
+      tagline:
+        'Mobile-first Three.js 3D Sri Lankan wildlife ranger patrol game with 4x4 jeep driving, Sinhala voiceovers & tusker rescue.',
+      whatItDoes:
+        'Play as a Sri Lankan wildlife ranger patrolling a Three.js 3D forest sanctuary in a 4x4 jeep, catching illegal loggers and night poachers, listening to a built-in retro cassette radio, and teaming up with wildlife vets to save injured tusker Kavantissa.',
+      whyIBuilt:
+        'Engineered as a browser-playable 3D tribute to Sri Lankan wildlife conservation and the iconic tusker Kavantissa, combining authentic Sinhala voice acting, cinematic cutscenes, and responsive mobile 3D controls.',
+      howToPlay: [
+        'Desktop: WASD to move or drive the 4x4 Jeep, Mouse to aim & fire, E to interact/enter jeep, 1/2/3 to switch Flashlight, Pistol & Elephant-Cracker Gun, CAM to switch camera.',
+        'Mobile & Tablet: Virtual joystick + touch aim/action controls, tappable circular Radar Minimap, and selectable High/Low 3D graphics quality.',
+        'Open the 4x4 Jeep Cassette Radio (📻) to enjoy built-in jungle audio or load your own MP3 songs.',
+      ],
+      features: [
+        '5-act conservation storyline with Director’s Cut letterbox cutscenes and 21 authentic Sinhala voiceover clips',
+        'Drivable 4x4 Wildlife Ranger Jeep with interactive retro Cassette / MP3 / Online Radio deck',
+        'Three.js 3D Sri Lankan jungle sanctuary with wildlife encounters, illegal timber loggers, and night poachers',
+        'Collapsible circular radar minimap, soft aim-assist lock, and Sri Lankan wildlife conservation lore cards',
+        'Live Top-20 leaderboard, bilingual SI/EN UI, High/Low graphics selector, and shareable victory certificate',
+      ],
+    },
+    si: {
+      title: 'වනරක්ෂක: කාවන්තිස්ස උපහාර මෙහෙයුම',
+      tagline:
+        '4x4 ජීප් මුර සංචාර, සිංහල හඬකැවීම් 21ක් සහ කාවන්තිස්ස ඇතා බේරාගැනීමේ 3D වනජීවී වෙබ් ක්‍රීඩාව.',
+      whatItDoes:
+        'Three.js ත්‍රිමාණ වනාන්තරය තුළ 4x4 ජීප් රථයෙන් මුර සංචාරය කරමින් හොර දැව කපන්නන් හා දඩයක්කරුවන් අල්ලාගෙන, පශු වෛද්‍ය කණ්ඩායම සමඟ කාවන්තිස්ස දළ ඇතා බේරාගන්නා ජංගම-ප්‍රමුඛ 3D ක්‍රීඩාවකි.',
+      whyIBuilt:
+        'ශ්‍රී ලංකාවේ වනජීවී සංරක්ෂණය සහ කාවන්තිස්ස ඇතා වෙනුවෙන් උපහාරයක් ලෙස, සැබෑ සිංහල හඬකැවීම් සහ සිනමාත්මක දර්ශන සමඟ බ්‍රව්සරයෙන්ම ක්‍රීඩා කළ හැකි 3D ක්‍රීඩාවක් ලෙස නිර්මාණය කළෙමි.',
+      howToPlay: [
+        'පරිගණකය: WASD මගින් ඇවිදින්න/ජීප් රථය පදවන්න, මවුසයෙන් ඉලක්ක කරන්න, E මගින් ජීප් රථයට නගින්න, 1/2/3 මගින් ආයුධ මාරු කරන්න.',
+        'ජංගම දුරකථනය: ජොයිස්ටික් සහ ස්පර්ශ පාලන භාවිතා කරන්න, රේඩාර් සිතියම තට්ටු කර විශාල/කුඩා කරගන්න.',
+        'ජීප් රථයේ 📻 කැසට් රේඩියෝව මගින් වනාන්තර සංගීතය හෝ ඔබගේම MP3 ගීත වාදනය කරන්න.',
+      ],
+      features: [
+        'සිංහල හඬකැවීම් 21ක් සහ Director’s Cut සිනමාත්මක දර්ශන සහිත මෙහෙයුම් 5ක්',
+        'පැදවිය හැකි 4x4 ජීප් රථය සහ MP3/රේඩියෝ සහය ඇති Retro Cassette වාදකය',
+        'වන සතුන්, හොර දැව ජාවාරම්කරුවන් සහ රාත්‍රී දඩයක්කරුවන් සහිත Three.js 3D වනාන්තරය',
+        'හකුළුවා ගත හැකි රේඩාර් සිතියම, Aim-Assist පද්ධතිය සහ වනජීවී සංරක්ෂණ දැනුම සටහන්',
+        'සජීවී Top-20 ලකුණු පුවරුව, High/Low ග්‍රැෆික් තේරීම සහ WhatsApp වෙත බෙදාගත හැකි සහතිකපත්‍රය',
+      ],
+    },
+  },
 ];

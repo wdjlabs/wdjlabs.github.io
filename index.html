@@ -95,6 +95,7 @@
       <ul class="nav-links" role="list">
         <li><a href="#home" class="nav-link active" data-section="home" data-i18n="nav.home">Home</a></li>
         <li><a href="#apps" class="nav-link" data-section="apps" data-i18n="nav.apps">App Hub</a></li>
+        <li><a href="#games" class="nav-link" data-section="games" data-i18n="nav.games">Games</a></li>
         <li><a href="#creative" class="nav-link" data-section="creative" data-i18n="nav.creative">Creative Corner</a></li>
         <li><a href="#about" class="nav-link" data-section="about" data-i18n="nav.about">About</a></li>
         <li><a href="#contact" class="nav-link" data-section="contact" data-i18n="nav.contact">Contact</a></li>
@@ -129,6 +130,7 @@
       <div class="mobile-drawer-links">
         <a href="#home" class="mobile-link" data-section="home" data-i18n="nav.home">Home</a>
         <a href="#apps" class="mobile-link" data-section="apps" data-i18n="nav.apps">App Hub</a>
+        <a href="#games" class="mobile-link" data-section="games" data-i18n="nav.games">Games</a>
         <a href="#creative" class="mobile-link" data-section="creative" data-i18n="nav.creative">Creative Corner</a>
         <a href="#about" class="mobile-link" data-section="about" data-i18n="nav.about">About</a>
         <a href="#contact" class="mobile-link" data-section="contact" data-i18n="nav.contact">Contact</a>
@@ -280,6 +282,22 @@
       </div>
     </section>
 
+    <!-- D. Games Corner (Dedicated Interactive Arcade & 3D Section) -->
+    <section class="section games-section container" id="games">
+      <div class="section-header reveal">
+        <div class="section-eyebrow eyebrow-arcade">
+          <i data-lucide="gamepad-2" class="icon-xs"></i>
+          <span data-i18n="games.eyebrow">Interactive Browser Arcade • 3D &amp; HTML5</span>
+        </div>
+        <h2 class="section-title" data-i18n="games.title">Games Corner</h2>
+        <p class="section-subtitle" data-i18n="games.subtitle">
+          Interactive browser games &amp; 3D web experiences built to play instantly
+        </p>
+      </div>
+
+      <div class="games-bento-grid" id="gamesGrid"></div>
+    </section>
+
     <!-- E. Digital Creative Corner -->
     <section class="section container" id="creative">
       <div class="section-header reveal">
@@ -406,6 +424,14 @@
               </h3>
               <p id="modalWhyIBuilt"></p>
             </div>
+          </div>
+
+          <div class="modal-controls-wrap" id="modalControlsWrap" hidden>
+            <h3 class="modal-section-label">
+              <i data-lucide="gamepad-2" class="icon-xs text-arcade"></i>
+              <span data-i18n="modal.howToPlay">Controls &amp; How to Play</span>
+            </h3>
+            <ul class="modal-controls-list" id="modalControlsList"></ul>
           </div>
 
           <div class="modal-features-wrap">

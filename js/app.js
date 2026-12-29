@@ -7,17 +7,18 @@
 import { SITE_CONFIG } from '../data/config.js';
 import { I18N } from '../data/i18n.js';
 import { PROJECTS } from '../data/projects.js';
+import { GAMES } from '../data/games.js';
 import { CREATIVE_CHANNELS } from '../data/creative.js';
 import { initMotionGraphics } from './motion.js';
 
-const CATEGORY_ORDER = ['all', 'ai', 'pwa', 'analytics', 'iot'];
+const BASE_CATEGORY_ORDER = ['all', 'ai', 'pwa', 'analytics', 'iot', 'games'];
 
 const state = {
   lang: getInitialLang(),
   theme: getInitialTheme(),
   activeCategory: 'all',
   searchQuery: '',
-  activeModalProjectId: null,
+  activeModalItem: null,
   activeModalTab: 'overview',
   cmdOpen: false,
   cmdQuery: '',
@@ -68,6 +69,10 @@ function escapeHtml(str) {
 
 function getVisibleProjects() {
   return PROJECTS.filter((p) => p.visible !== false);
+}
+
+function getVisibleGames() {
+  return GAMES.filter((g) => g.visible !== false);
 }
 
 function getVisibleCreative() {
@@ -126,12 +131,13 @@ function applyLanguage(lang, notify = false) {
   renderHeroStats();
   renderCategoryPills();
   renderAppHub();
+  renderGamesCorner();
   renderCreativeCorner();
   renderAboutSection();
   renderContactSection();
 
-  if (state.activeModalProjectId) {
-    populateModalContent(state.activeModalProjectId);
+  if (state.activeModalItem) {
+    populateModalContent(state.activeModalItem.id, state.activeModalItem.kind);
   }
   if (state.cmdOpen) {
     renderCommandResults();
@@ -167,6 +173,7 @@ function renderHeroStats() {
   if (!container) return;
 
   const liveAppsCount = getVisibleProjects().length;
+  const gamesCount = getVisibleGames().length;
   const creativeCount = getVisibleCreative().length;
 
   container.innerHTML = `
@@ -175,6 +182,13 @@ function renderHeroStats() {
       <div>
         <div class="stat-value">${liveAppsCount}</div>
         <div class="stat-label">${escapeHtml(t('hero.stats.apps'))}</div>
+      </div>
+    </div>
+    <div class="stat-pill stat-pill-arcade">
+      <i data-lucide="gamepad-2" class="icon-sm text-arcade"></i>
+      <div>
+        <div class="stat-value">${gamesCount}</div>
+        <div class="stat-label">${escapeHtml(t('hero.stats.games'))}</div>
       </div>
     </div>
     <div class="stat-pill">
@@ -239,27 +253,40 @@ function renderCategoryPills() {
   if (!container) return;
 
   const visible = getVisibleProjects();
-  container.innerHTML = CATEGORY_ORDER.map((cat) => {
-    const count =
-      cat === 'all'
-        ? visible.length
-        : visible.filter((p) => p.categories.includes(cat)).length;
-    const isActive = state.activeCategory === cat;
-    const label = t(`apps.categories.${cat}`);
+  const discovered = new Set(BASE_CATEGORY_ORDER);
+  visible.forEach((p) => (p.categories || []).forEach((c) => discovered.add(c)));
 
-    return `
-      <button
-        type="button"
-        role="tab"
-        aria-selected="${isActive}"
-        class="filter-pill ${isActive ? 'active' : ''}"
-        data-category="${cat}"
-      >
-        <span>${escapeHtml(label)}</span>
-        <span class="filter-count">${count}</span>
-      </button>
-    `;
-  }).join('');
+  const activeCategories = Array.from(discovered).filter(
+    (cat) => cat === 'all' || visible.some((p) => p.categories.includes(cat))
+  );
+
+  container.innerHTML = activeCategories
+    .map((cat) => {
+      const count =
+        cat === 'all'
+          ? visible.length
+          : visible.filter((p) => p.categories.includes(cat)).length;
+      const isActive = state.activeCategory === cat;
+      const translated = t(`apps.categories.${cat}`);
+      const label =
+        typeof translated === 'string' && !translated.startsWith('apps.categories.')
+          ? translated
+          : cat.toUpperCase();
+
+      return `
+        <button
+          type="button"
+          role="tab"
+          aria-selected="${isActive}"
+          class="filter-pill ${isActive ? 'active' : ''}"
+          data-category="${escapeHtml(cat)}"
+        >
+          <span>${escapeHtml(label)}</span>
+          <span class="filter-count">${count}</span>
+        </button>
+      `;
+    })
+    .join('');
 }
 
 function renderStatusBadge(label) {
@@ -269,6 +296,8 @@ function renderStatusBadge(label) {
   if (lower === 'live') {
     cls = 'is-live';
     dot = '<span class="status-dot pulse-emerald"></span>';
+  } else if (lower.includes('game') || lower.includes('3d')) {
+    cls = 'is-game';
   } else if (lower.includes('ai')) {
     cls = 'is-ai';
   } else if (lower.includes('pwa')) {
@@ -389,6 +418,101 @@ function renderAppHub() {
     standardGroup.hidden = true;
   }
 
+  refreshIcons();
+}
+
+/* ==========================================================================
+   Games Corner Rendering (Dedicated Interactive Arcade Section)
+   ========================================================================== */
+function renderGameCard(game) {
+  const copy = game[state.lang] || game.en;
+  const tags = (game.gameTags && (game.gameTags[state.lang] || game.gameTags.en)) || [];
+
+  return `
+    <article
+      class="glass-card glow-card tilt-card game-card accent-${escapeHtml(game.accent || 'magenta')}"
+      data-game-id="${escapeHtml(game.id)}"
+      tabindex="0"
+      role="button"
+      aria-label="${escapeHtml(copy.title)} — ${escapeHtml(t('games.gameInfo'))}"
+    >
+      <div class="game-media-shell">
+        <img
+          src="${escapeHtml(game.coverImage)}"
+          alt="${escapeHtml(copy.title)}"
+          class="app-media-img"
+          loading="lazy"
+          decoding="async"
+        />
+        <div class="game-media-vignette" aria-hidden="true"></div>
+        <div class="app-media-scanline" aria-hidden="true"></div>
+        <div class="app-media-hud-top">
+          <span class="hud-code-chip hud-code-arcade">${escapeHtml(game.hudCode || 'WDJ // GAME')}</span>
+          <span class="game-playable-pill">
+            <span class="status-dot pulse-arcade"></span>
+            <span>${escapeHtml(t('games.playableBadge'))}</span>
+          </span>
+        </div>
+        ${
+          game.featured
+            ? `<div class="game-media-hud-bottom">
+                <span class="game-featured-chip">
+                  <i data-lucide="trophy" class="icon-xs"></i>
+                  <span>${escapeHtml(t('games.featuredBadge'))}</span>
+                </span>
+              </div>`
+            : ''
+        }
+      </div>
+
+      <div class="game-card-body">
+        <div class="app-title-row">
+          <div class="game-icon-well" aria-hidden="true">
+            <i data-lucide="${escapeHtml(game.icon || 'gamepad-2')}" class="icon-sm"></i>
+          </div>
+          <h3 class="game-title">${escapeHtml(copy.title)}</h3>
+        </div>
+
+        <p class="game-desc">${escapeHtml(copy.tagline)}</p>
+
+        <div class="game-tag-row">
+          ${tags.map((tag) => `<span class="game-tag">${escapeHtml(tag)}</span>`).join('')}
+        </div>
+
+        <div class="game-card-actions">
+          <a
+            href="${escapeHtml(game.liveUrl)}"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn-sm btn-arcade js-launch-link"
+          >
+            <span>${escapeHtml(t('games.playNow'))}</span>
+          </a>
+          <button
+            type="button"
+            class="btn btn-sm btn-glass js-game-info-btn"
+            data-game-id="${escapeHtml(game.id)}"
+          >
+            <i data-lucide="info" class="icon-xs"></i>
+            <span>${escapeHtml(t('games.gameInfo'))}</span>
+          </button>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+function renderGamesCorner() {
+  const section = document.getElementById('games');
+  const grid = document.getElementById('gamesGrid');
+  if (!grid) return;
+
+  const games = getVisibleGames();
+  if (section) section.hidden = games.length === 0;
+  if (games.length === 0) return;
+
+  grid.setAttribute('data-count', String(games.length));
+  grid.innerHTML = games.map(renderGameCard).join('');
   refreshIcons();
 }
 
@@ -661,16 +785,23 @@ async function copyContactEmail() {
 }
 
 /* ==========================================================================
-   App Deep-Dive Inspector Modal
+   App & Game Deep-Dive Inspector Modal
    ========================================================================== */
-function openProjectModal(projectId) {
-  const project = getVisibleProjects().find((p) => p.id === projectId);
-  if (!project) return;
+function findInspectorItem(itemId, kind = 'app') {
+  if (kind === 'game') {
+    return getVisibleGames().find((g) => g.id === itemId) || null;
+  }
+  return getVisibleProjects().find((p) => p.id === itemId) || null;
+}
 
-  state.activeModalProjectId = projectId;
+function openProjectModal(itemId, kind = 'app') {
+  const item = findInspectorItem(itemId, kind);
+  if (!item) return;
+
+  state.activeModalItem = { id: itemId, kind };
   state.activeModalTab = 'overview';
 
-  populateModalContent(projectId);
+  populateModalContent(itemId, kind);
   setModalTab('overview');
 
   const modal = document.getElementById('appModal');
@@ -681,16 +812,19 @@ function openProjectModal(projectId) {
   }
 }
 
-function populateModalContent(projectId) {
-  const project = getVisibleProjects().find((p) => p.id === projectId);
-  if (!project) return;
+function populateModalContent(itemId, kind = 'app') {
+  const item = findInspectorItem(itemId, kind);
+  if (!item) return;
 
-  const copy = project[state.lang] || project.en;
+  const isGame = kind === 'game' || (item.categories && item.categories.includes('games'));
+  const copy = item[state.lang] || item.en;
   const iconWell = document.getElementById('modalIconWell');
   const badgesRow = document.getElementById('modalBadgesRow');
   const titleEl = document.getElementById('modalAppTitle');
   const whatEl = document.getElementById('modalWhatItDoes');
   const whyEl = document.getElementById('modalWhyIBuilt');
+  const controlsWrap = document.getElementById('modalControlsWrap');
+  const controlsList = document.getElementById('modalControlsList');
   const featuresEl = document.getElementById('modalFeaturesList');
   const techEl = document.getElementById('modalTechStack');
   const launchBtn = document.getElementById('modalLaunchBtn');
@@ -701,10 +835,10 @@ function populateModalContent(projectId) {
   const hudCode = document.getElementById('modalHudCode');
 
   if (coverBanner && coverImg) {
-    if (project.coverImage) {
-      coverImg.src = project.coverImage;
+    if (item.coverImage) {
+      coverImg.src = item.coverImage;
       coverImg.alt = copy.title;
-      if (hudCode) hudCode.textContent = project.hudCode || 'WDJ // APP';
+      if (hudCode) hudCode.textContent = item.hudCode || (isGame ? 'WDJ // GAME' : 'WDJ // APP');
       coverBanner.hidden = false;
     } else {
       coverBanner.hidden = true;
@@ -712,30 +846,56 @@ function populateModalContent(projectId) {
   }
 
   if (iconWell) {
-    iconWell.className = `modal-icon-well accent-${project.accent || 'cyan'}`;
-    iconWell.innerHTML = `<i data-lucide="${escapeHtml(project.icon)}" class="icon-md"></i>`;
+    iconWell.className = `modal-icon-well accent-${item.accent || 'cyan'}`;
+    iconWell.innerHTML = `<i data-lucide="${escapeHtml(item.icon || (isGame ? 'gamepad-2' : 'sparkles'))}" class="icon-md"></i>`;
   }
   if (badgesRow) {
-    badgesRow.innerHTML = project.statusBadges.map(renderStatusBadge).join('');
+    badgesRow.innerHTML = (item.statusBadges || []).map(renderStatusBadge).join('');
   }
   if (titleEl) titleEl.textContent = copy.title;
   if (whatEl) whatEl.textContent = copy.whatItDoes;
   if (whyEl) whyEl.textContent = copy.whyIBuilt;
+
+  if (controlsWrap && controlsList) {
+    if (Array.isArray(copy.howToPlay) && copy.howToPlay.length > 0) {
+      controlsList.innerHTML = copy.howToPlay
+        .map((step) => `<li>${escapeHtml(step)}</li>`)
+        .join('');
+      controlsWrap.hidden = false;
+    } else {
+      controlsList.innerHTML = '';
+      controlsWrap.hidden = true;
+    }
+  }
+
   if (featuresEl) {
-    featuresEl.innerHTML = copy.features
+    featuresEl.innerHTML = (copy.features || [])
       .map((f) => `<li>${escapeHtml(f)}</li>`)
       .join('');
   }
   if (techEl) {
-    techEl.innerHTML = project.techStack
+    techEl.innerHTML = (item.techStack || [])
       .map((tech) => `<span class="tech-tag">${escapeHtml(tech)}</span>`)
       .join('');
   }
-  if (launchBtn) launchBtn.href = project.liveUrl;
-  if (fallbackLink) fallbackLink.href = project.liveUrl;
+  if (launchBtn) {
+    launchBtn.href = item.liveUrl;
+    launchBtn.className = isGame ? 'btn btn-arcade' : 'btn btn-primary';
+    const launchLabel = launchBtn.querySelector('span');
+    if (launchLabel) {
+      launchLabel.textContent = isGame ? t('modal.playNow') : t('modal.launchLive');
+    }
+  }
+  if (fallbackLink) {
+    fallbackLink.href = item.liveUrl;
+    const fbLabel = fallbackLink.querySelector('span');
+    if (fbLabel) {
+      fbLabel.textContent = isGame ? t('modal.openFullGame') : t('modal.openFullTab');
+    }
+  }
   if (repoBtn) {
-    if (project.repoUrl) {
-      repoBtn.href = project.repoUrl;
+    if (item.repoUrl) {
+      repoBtn.href = item.repoUrl;
       repoBtn.hidden = false;
     } else {
       repoBtn.hidden = true;
@@ -763,12 +923,13 @@ function setModalTab(tab) {
   if (overviewPanel) overviewPanel.hidden = isPreview;
   if (previewPanel) previewPanel.hidden = !isPreview;
 
-  if (isPreview && iframe && state.activeModalProjectId) {
-    const project = getVisibleProjects().find((p) => p.id === state.activeModalProjectId);
-    if (project && iframe.dataset.loadedId !== project.id) {
+  if (isPreview && iframe && state.activeModalItem) {
+    const item = findInspectorItem(state.activeModalItem.id, state.activeModalItem.kind);
+    const loadKey = `${state.activeModalItem.kind}:${state.activeModalItem.id}`;
+    if (item && iframe.dataset.loadedId !== loadKey) {
       if (loader) loader.hidden = false;
-      iframe.dataset.loadedId = project.id;
-      iframe.src = project.liveUrl;
+      iframe.dataset.loadedId = loadKey;
+      iframe.src = item.liveUrl;
     }
   }
 }
@@ -781,7 +942,7 @@ function closeProjectModal() {
     iframe.src = 'about:blank';
     delete iframe.dataset.loadedId;
   }
-  state.activeModalProjectId = null;
+  state.activeModalItem = null;
   if (!state.cmdOpen) {
     document.body.style.overflow = '';
   }
@@ -793,10 +954,13 @@ function closeProjectModal() {
 function buildCommandItems(query) {
   const q = query.trim().toLowerCase();
   const items = [];
+  const visibleGames = getVisibleGames();
+  const gameIds = new Set(visibleGames.map((g) => g.id));
 
   getVisibleProjects().forEach((p) => {
+    if (gameIds.has(p.id)) return;
     const copy = p[state.lang] || p.en;
-    const searchable = `${p.en.title} ${p.si.title} ${p.en.tagline} ${p.si.tagline} ${p.techStack.join(' ')}`.toLowerCase();
+    const searchable = `${p.en.title} ${p.si.title} ${p.en.tagline} ${p.si.tagline} ${p.techStack.join(' ')} app web`.toLowerCase();
     if (!q || searchable.includes(q)) {
       items.push({
         group: t('command.groupApps'),
@@ -804,10 +968,33 @@ function buildCommandItems(query) {
         icon: p.icon,
         title: copy.title,
         subtitle: copy.tagline,
-        badge: t('command.inspect'),
+        badge: t('command.badgeApp'),
+        badgeKind: 'app',
         action: () => {
           closeCommandPalette();
-          openProjectModal(p.id);
+          openProjectModal(p.id, 'app');
+        },
+      });
+    }
+  });
+
+  visibleGames.forEach((g) => {
+    const copy = g[state.lang] || g.en;
+    const tagsEn = (g.gameTags && g.gameTags.en) || [];
+    const tagsSi = (g.gameTags && g.gameTags.si) || [];
+    const searchable = `${g.en.title} ${g.si.title} ${g.en.tagline} ${g.si.tagline} ${g.techStack.join(' ')} ${tagsEn.join(' ')} ${tagsSi.join(' ')} game games play arcade 3d`.toLowerCase();
+    if (!q || searchable.includes(q)) {
+      items.push({
+        group: t('command.groupGames'),
+        id: `game-${g.id}`,
+        icon: g.icon || 'gamepad-2',
+        title: copy.title,
+        subtitle: copy.tagline,
+        badge: t('command.badgeGame'),
+        badgeKind: 'game',
+        action: () => {
+          closeCommandPalette();
+          openProjectModal(g.id, 'game');
         },
       });
     }
@@ -816,7 +1003,7 @@ function buildCommandItems(query) {
   getVisibleCreative().forEach((ch) => {
     const copy = ch[state.lang] || ch.en;
     const primaryLink = ch.platforms.find((pl) => pl.url && pl.url !== '#');
-    const searchable = `${ch.en.name} ${ch.si.name} ${ch.en.tagline} ${ch.si.tagline} ${ch.platforms.map((x) => x.name).join(' ')}`.toLowerCase();
+    const searchable = `${ch.en.name} ${ch.si.name} ${ch.en.tagline} ${ch.si.tagline} ${ch.platforms.map((x) => x.name).join(' ')} creative`.toLowerCase();
     if (!q || searchable.includes(q)) {
       items.push({
         group: t('command.groupCreative'),
@@ -824,7 +1011,8 @@ function buildCommandItems(query) {
         icon: ch.icon,
         title: copy.name,
         subtitle: copy.tagline,
-        badge: primaryLink ? t('command.launch') : t('creative.comingSoon'),
+        badge: t('command.badgeCreative'),
+        badgeKind: 'creative',
         action: () => {
           closeCommandPalette();
           if (primaryLink) {
@@ -888,6 +1076,18 @@ function buildCommandItems(query) {
       },
     },
     {
+      id: 'act-games',
+      icon: 'gamepad-2',
+      title: t('command.actionJumpGames'),
+      subtitle: '#games',
+      badge: 'Section',
+      keywords: 'games corner arcade 3d play jump',
+      action: () => {
+        closeCommandPalette();
+        document.getElementById('games')?.scrollIntoView({ behavior: 'smooth' });
+      },
+    },
+    {
       id: 'act-creative',
       icon: 'clapperboard',
       title: t('command.actionJumpCreative'),
@@ -935,6 +1135,8 @@ function renderCommandResults() {
       lastGroup = item.group;
       html += `<div class="cmd-group-title">${escapeHtml(item.group)}</div>`;
     }
+    const badgeClass = item.badgeKind ? `badge-${escapeHtml(item.badgeKind)}` : '';
+    const iconClass = item.badgeKind === 'game' ? 'cmd-item-icon is-game' : 'cmd-item-icon';
     html += `
       <button
         type="button"
@@ -944,7 +1146,7 @@ function renderCommandResults() {
         data-cmd-index="${idx}"
       >
         <div class="cmd-item-left">
-          <span class="cmd-item-icon">
+          <span class="${iconClass}">
             <i data-lucide="${escapeHtml(item.icon)}" class="icon-sm"></i>
           </span>
           <div style="min-width:0;">
@@ -952,7 +1154,7 @@ function renderCommandResults() {
             <div class="cmd-item-sub">${escapeHtml(item.subtitle)}</div>
           </div>
         </div>
-        <span class="cmd-item-badge">${escapeHtml(item.badge)}</span>
+        <span class="cmd-item-badge ${badgeClass}">${escapeHtml(item.badge)}</span>
       </button>
     `;
   });
@@ -966,7 +1168,7 @@ function openCommandPalette() {
   const input = document.getElementById('cmdInput');
   if (!backdrop || !input) return;
 
-  if (state.activeModalProjectId) closeProjectModal();
+  if (state.activeModalItem) closeProjectModal();
 
   state.cmdOpen = true;
   state.cmdQuery = '';
@@ -983,7 +1185,7 @@ function closeCommandPalette() {
   const backdrop = document.getElementById('cmdPalette');
   if (backdrop) backdrop.hidden = true;
   state.cmdOpen = false;
-  if (!state.activeModalProjectId) {
+  if (!state.activeModalItem) {
     document.body.style.overflow = '';
   }
 }
@@ -1025,7 +1227,7 @@ function initScrollEffects() {
   }
 
   // Active Navbar Section Spy
-  const sections = ['home', 'apps', 'creative', 'about', 'contact']
+  const sections = ['home', 'apps', 'games', 'creative', 'about', 'contact']
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
@@ -1156,6 +1358,26 @@ function bindEvents() {
   document.getElementById('featuredAppsGrid')?.addEventListener('keydown', handleAppGridKey);
   document.getElementById('standardAppsGrid')?.addEventListener('keydown', handleAppGridKey);
 
+  // Games Corner clicks (Play Now opens live game; Game Info or Card opens Inspector Modal)
+  const gamesGrid = document.getElementById('gamesGrid');
+  gamesGrid?.addEventListener('click', (e) => {
+    if (e.target.closest('.js-launch-link')) return;
+    const trigger = e.target.closest('.js-game-info-btn, .game-card');
+    if (!trigger) return;
+    const gameId = trigger.dataset.gameId;
+    if (gameId) openProjectModal(gameId, 'game');
+  });
+
+  gamesGrid?.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    if (e.target.closest('a, button')) return;
+    const card = e.target.closest('.game-card');
+    if (card?.dataset.gameId) {
+      e.preventDefault();
+      openProjectModal(card.dataset.gameId, 'game');
+    }
+  });
+
   // Modal controls
   document.getElementById('closeModalBtn')?.addEventListener('click', closeProjectModal);
   document.getElementById('appModal')?.addEventListener('click', (e) => {
@@ -1222,7 +1444,7 @@ function bindEvents() {
     if (e.key === 'Escape') {
       if (state.cmdOpen) {
         closeCommandPalette();
-      } else if (state.activeModalProjectId) {
+      } else if (state.activeModalItem) {
         closeProjectModal();
       }
     }

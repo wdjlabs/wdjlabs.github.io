@@ -557,6 +557,53 @@ export const PROJECTS = [
     },
   },
   {
+    id: 'pixclear',
+    visible: true,
+    featured: true,
+    accent: 'sky',
+    icon: 'wand-2',
+    coverImage: './assets/apps/pixclear.jpg',
+    hudCode: 'ON-DEVICE // AI STUDIO',
+    categories: ['ai', 'pwa'],
+    primaryCategory: 'ai',
+    statusBadges: ['Live', 'PWA', 'AI Powered'],
+    liveUrl: 'https://wdjlabs.github.io/pixclear/',
+    repoUrl: 'https://github.com/wdjlabs/pixclear',
+    techStack: ['React 18', 'WASM / ONNX AI', 'OpenCV.js', 'UpscalerJS', 'TypeScript', 'PWA'],
+    en: {
+      title: 'PixClear — AI Image Studio',
+      tagline:
+        'Privacy-first 100% client-side AI image studio to remove backgrounds, erase watermarks & upscale photos in HD.',
+      whatItDoes:
+        'PixClear is an installable bilingual (EN/සිංහල) AI image editing studio that runs 100% inside your browser via WebAssembly, ONNX, OpenCV.js, and UpscalerJS—removing backgrounds, erasing watermarks or unwanted objects, upscaling photos up to 4x HD, and batch-exporting ZIPs without ever uploading your photos to a server.',
+      whyIBuilt:
+        'Online background removers and upscalers often watermark exports, charge subscriptions, or upload private photos to remote servers. I built PixClear as a zero-upload, privacy-first creative studio where every AI cutout, inpaint, and HD enhancement happens locally on your own device.',
+      features: [
+        'On-device AI Background Remover (@imgly) with Smart Backdrop Replace (transparent, ID/passport colors, gradients, custom blur), sticker outline/shadow & manual refine brush',
+        'Precision Watermark & Object Eraser with brush/box masking, Fast OpenCV.js (Telea & Navier-Stokes) inpainting, Privacy Blur, Pixelate mosaic & optional ONNX/BYOK engines',
+        '1x/2x/4x Upscaler & Focus Enhancer combining Instant HD Enhance, browser AI Super-Resolution (UpscalerJS), and real-time sharpness, clarity, denoise & color grading',
+        'Batch Processing Queue for up to 15 images with unified PNG/JPEG/WebP compression, social resize presets, automatic EXIF/GPS stripping & one-click ZIP export',
+        'Seamless Send-to-Next-Tool pipeline, interactive Before/After split slider, Ctrl+V clipboard paste, in-memory session history & instant English / සිංහල switcher',
+      ],
+    },
+    si: {
+      title: 'PixClear — AI ඡායාරූප ස්ටුඩියෝව',
+      tagline:
+        'පසුබිම් ඉවත් කිරීම, වෝටර්මාර්ක් මැකීම සහ HD වලින් වැඩි දියුණු කිරීම 100% ඔබේ උපාංගය තුළම සිදුකරන AI ඡායාරූප ස්ටුඩියෝව.',
+      whatItDoes:
+        'PixClear යනු WebAssembly, ONNX, OpenCV.js සහ UpscalerJS භාවිතයෙන් 100% ඔබේ බ්‍රව්සරය තුළම ක්‍රියාත්මක වන සිංහල/ඉංග්‍රීසි ද්විභාෂා AI ඡායාරූප සංස්කරණ ස්ටුඩියෝවකි. ඡායාරූප සර්වර් වෙත උඩුගත නොකර පසුබිම් ඉවත් කිරීම, වෝටර්මාර්ක් මැකීම, 4x HD විශාලනය සහ ZIP සමූහ සැකසුම සිදුකළ හැක.',
+      whyIBuilt:
+        'බොහෝ මාර්ගගත ඡායාරූප AI මෙවලම් ගාස්තු අය කරන අතර පුද්ගලික ඡායාරූප සර්වර් වෙත උඩුගත කරයි. කිසිදු දත්තයක් උපාංගයෙන් පිටතට නොයවා නොමිලේම වෘත්තීය AI සංස්කරණ ලබාදීමට මෙය නිර්මාණය කළෙමි.',
+      features: [
+        'උපාංගය තුළම ක්‍රියාත්මක වන AI පසුබිම් ඉවත් කිරීම (@imgly), ID/පාස්පෝට් වර්ණ, වර්ණ මිශ්‍රණ, ස්ටිකර් දාර/සෙවනැලි සහ අතින් සකස් කිරීමේ බුරුසුව',
+        'වෝටර්මාර්ක් සහ වස්තු මකනය — බුරුසු/කොටු ලකුණු කිරීම, වේගවත් OpenCV.js (Telea & Navier-Stokes) inpainting, රහස්‍ය බොඳ කිරීම සහ පික්සල් ආවරණය',
+        '1x/2x/4x HD විශාලනය සහ Focus Enhancer — Instant HD Enhance, බ්‍රව්සර් AI Super-Resolution (UpscalerJS) සහ සජීවී වර්ණ/පැහැදිලිතා පාලනය',
+        'ඡායාරූප 15ක් දක්වා සමූහ සැකසුම (Batch Queue), PNG/JPEG/WebP සංකෝචනය, EXIF/GPS දත්ත ස්වයංක්‍රීයව ඉවත් කිරීම සහ එක් ක්ලික් ZIP බාගත කිරීම',
+        'මෙවලම් අතර ක්ෂණික මාරුව (Pipeline), පෙර/පසු සංසන්දන ස්ලයිඩරය, Ctrl+V පේස්ට් සහ ඉංග්‍රීසි / සිංහල ද්විභාෂා අතුරුමුහුණත',
+      ],
+    },
+  },
+  {
     id: 'lanka-marksman',
     visible: true,
     featured: true,
